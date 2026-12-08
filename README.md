@@ -1,0 +1,74 @@
+# Tax Q&A Post CTA
+
+For: Nahuel (development) · From: Saneesha Sahni, Marketing
+Asana task: Add CTA to Tax Q and A posts
+
+**Live prototype:** https://saneeshas-mktg.github.io/qa-post-cta-preview-1nyc/
+
+The prototype carries a noindex tag and a robots.txt, so search engines skip it. The URL itself is public, though: anyone with the link can open it, so please don't post it anywhere.
+
+A call-to-action card that appears after the answer on every Tax Q&A post (post type `tax_qa`). It follows the services page final CTA: forest green card, Lora headline, DM Sans subline and a green button.
+
+## Preview
+
+**Desktop**
+
+![Desktop preview](docs/preview-desktop.png)
+
+**Mobile**
+
+<img src="docs/preview-mobile.png" alt="Mobile preview" width="390">
+
+To click through it, open the live prototype linked above.
+
+## Copy
+
+The copy is fixed in the template and is the same on every Tax Q&A post.
+
+| Element | Copy |
+|---|---|
+| Headline | Your Situation Has Details a Short Answer Can’t Cover |
+| Subline | Share them in a free account, and a dedicated expat tax accountant will review them and handle the filing. |
+| Button | Create My Free Account |
+
+## Placement
+
+- On every Tax Q&A post, in the post template (not a block added per post).
+- Directly after the answer content and before the "Last updated" line.
+
+## Button Behavior
+
+- **Default:** opens the existing Get Started (signup) modal, the same one the landing page background CTA opens.
+- **Per-post override:** if the post has a URL in the **CTA Custom Link** field, the button links to that URL instead.
+
+## Design Spec
+
+| Property | Value |
+|---|---|
+| Card background | `#005C40` (forest), 8px radius |
+| Card padding | 48px 40px (desktop), 40px 24px (mobile) |
+| Headline | Lora 500, 32px (26px mobile), line height 1.25, `#FFFFFF` |
+| Subline | DM Sans 300, 17px, line height 1.6, `#FFFFFF` |
+| Button | DM Sans 500, 16px, `#17C28E` background, `#001A12` label, 12px 24px padding, 4px radius |
+| Button hover | `#119D73` background |
+| Mobile | Button goes full width under 768px |
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `template-parts/qa-post-cta.php` | Markup and fixed copy. Include it in the single `tax_qa` template. |
+| `inc/qa-post-cta-fields.php` | Registers the CTA Custom Link field, saves it and loads the stylesheet on Tax Q&A posts. |
+| `assets/qa-post-cta.css` | Card, headline, subline and button styles. |
+| `index.html` | Prototype page: the card at the end of a post (noindex, with a yellow prototype bar). |
+| `robots.txt` | Keeps the prototype out of search. |
+| `assets/fonts/` | Lora and DM Sans, used only by the prototype (the site already loads both). |
+
+## Integration Steps
+
+1. Copy `template-parts/qa-post-cta.php`, `inc/qa-post-cta-fields.php` and `assets/qa-post-cta.css` into the theme.
+2. In `functions.php`, add `require get_template_directory() . '/inc/qa-post-cta-fields.php';`
+3. In the single `tax_qa` template, add `get_template_part( 'template-parts/qa-post-cta' );` after the post content and before the "Last updated" line.
+4. Point the modal at the existing Get Started modal. The template uses `#get-started-modal` by default; change it with the `qa_post_cta_modal_target` filter if the modal has a different ID.
+5. If the theme already uses ACF for the landing CTA link, an ACF URL field named `_qa_cta_custom_url` can replace the meta box in `inc/qa-post-cta-fields.php`.
+6. Remove the noindex tag and the yellow prototype bar if any of the prototype markup is reused. Both are on the GitHub prototype on purpose.

@@ -11,7 +11,7 @@ A call-to-action card that appears after the answer on every Tax Q&A post (post 
 
 ## Preview
 
-Two design options for review. Pick one before the build.
+Two design options. Both are built in; the final pick will be confirmed before launch.
 
 ### Option A: Forest Card
 

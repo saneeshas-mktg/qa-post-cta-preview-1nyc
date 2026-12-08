@@ -3,9 +3,9 @@
 For: Nahuel (development) · From: Saneesha Sahni, Marketing
 Asana task: Add CTA to Tax Q and A posts
 
-**Live prototype:** https://saneeshas-mktg.github.io/qa-post-cta-preview-1nyc/
+**Live prototype:** desktop https://saneeshas-mktg.github.io/qa-post-cta-preview-1nyc/ · mobile https://saneeshas-mktg.github.io/qa-post-cta-preview-1nyc/mobile.html
 
-The prototype carries a noindex tag and a robots.txt, so search engines skip it. The URL itself is public, though: anyone with the link can open it, so please don't post it anywhere.
+Both prototype pages carry a noindex tag and a robots.txt, so search engines skip it. The URL itself is public, though: anyone with the link can open it, so please don't post it anywhere.
 
 A call-to-action card that appears after the answer on every Tax Q&A post (post type `tax_qa`). There are two design options below, both built with the site's Lora and DM Sans type and forest green palette.
 
@@ -37,7 +37,7 @@ White card with a thin forest border and a thicker forest top line, forest Lora 
 
 <img src="docs/option-b-mobile.png" alt="Option B mobile" width="390">
 
-To click through both, open the live prototype linked above.
+To click through both, open the live desktop and mobile prototypes linked above.
 
 ## Copy
 
@@ -78,7 +78,8 @@ The copy is fixed in the template and is the same on every Tax Q&A post.
 | `template-parts/qa-post-cta.php` | Markup and fixed copy. Include it in the single `tax_qa` template. |
 | `inc/qa-post-cta-fields.php` | Registers the CTA Custom Link field, saves it and loads the stylesheet on Tax Q&A posts. |
 | `assets/qa-post-cta.css` | Card, headline, subline and button styles for both options (Option B adds the `qa-post-cta--light` class). |
-| `index.html` | Prototype page: Options A and B at the end of a post (noindex, with a yellow prototype bar). |
+| `index.html` | Desktop prototype: Options A and B at the end of a post (noindex, with a yellow prototype bar). |
+| `mobile.html` | Mobile prototype: Options A and B at phone width (noindex, with a yellow prototype bar). |
 | `robots.txt` | Keeps the prototype out of search. |
 | `assets/fonts/` | Lora and DM Sans, used only by the prototype (the site already loads both). |
 

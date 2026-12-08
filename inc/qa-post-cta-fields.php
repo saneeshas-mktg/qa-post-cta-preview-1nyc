@@ -5,8 +5,11 @@
  * Load from functions.php:
  *     require get_template_directory() . '/inc/qa-post-cta-fields.php';
  *
- * Adds one optional field to Tax Q&A posts (post type: tax_qa):
- * "CTA custom link". Leave it empty to open the Get Started modal.
+ * 1. A settings screen under Tax Q&A > CTA Settings where the headline,
+ *    subline, button text and design option can be edited in one place for
+ *    every Tax Q&A post. Empty fields fall back to the default copy.
+ * 2. One optional field on each Tax Q&A post: "CTA custom link". Leave it
+ *    empty to open the Get Started modal.
  * If the theme already uses ACF for the landing CTA link, an ACF URL
  * field named _qa_cta_custom_url can replace the meta box below.
  */
@@ -17,6 +20,90 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 const QA_POST_CTA_POST_TYPE = 'tax_qa';
 const QA_POST_CTA_META_KEY  = '_qa_cta_custom_url';
+const QA_POST_CTA_OPTION    = 'qa_post_cta_settings';
+
+/**
+ * Default copy and design. The settings screen overrides these.
+ */
+function qa_post_cta_defaults() {
+	return array(
+		'title'   => 'Your Situation Has Details a Short Answer Can’t Cover',
+		'text'    => 'Share them in a free account, and a dedicated expat tax accountant will review them and handle the filing.',
+		'button'  => 'Create My Free Account',
+		'variant' => 'a',
+	);
+}
+
+/**
+ * Saved settings merged over the defaults (empty fields use the default).
+ */
+function qa_post_cta_settings() {
+	$saved = get_option( QA_POST_CTA_OPTION, array() );
+	$saved = is_array( $saved ) ? array_filter( $saved, 'strlen' ) : array();
+	return array_merge( qa_post_cta_defaults(), $saved );
+}
+
+/* Settings screen: Tax Q&A > CTA Settings. */
+add_action( 'admin_init', function () {
+	register_setting( 'qa_post_cta', QA_POST_CTA_OPTION, array(
+		'type'              => 'array',
+		'sanitize_callback' => function ( $input ) {
+			$input = is_array( $input ) ? $input : array();
+			return array(
+				'title'   => isset( $input['title'] ) ? sanitize_text_field( $input['title'] ) : '',
+				'text'    => isset( $input['text'] ) ? sanitize_textarea_field( $input['text'] ) : '',
+				'button'  => isset( $input['button'] ) ? sanitize_text_field( $input['button'] ) : '',
+				'variant' => ( isset( $input['variant'] ) && 'b' === $input['variant'] ) ? 'b' : 'a',
+			);
+		},
+	) );
+} );
+
+add_action( 'admin_menu', function () {
+	add_submenu_page(
+		'edit.php?post_type=' . QA_POST_CTA_POST_TYPE,
+		'CTA Settings',
+		'CTA Settings',
+		'edit_others_posts',
+		'qa-post-cta-settings',
+		function () {
+			$s = qa_post_cta_settings();
+			$d = qa_post_cta_defaults();
+			$n = QA_POST_CTA_OPTION;
+			?>
+			<div class="wrap">
+				<h1>Tax Q&amp;A CTA Settings</h1>
+				<p>This copy shows on every Tax Q&amp;A post. Leave a field empty to use the default.</p>
+				<form method="post" action="options.php">
+					<?php settings_fields( 'qa_post_cta' ); ?>
+					<table class="form-table" role="presentation">
+						<tr>
+							<th scope="row"><label for="qa-cta-title">Headline</label></th>
+							<td><input type="text" id="qa-cta-title" class="large-text" name="<?php echo esc_attr( $n ); ?>[title]" value="<?php echo esc_attr( $s['title'] ); ?>" placeholder="<?php echo esc_attr( $d['title'] ); ?>"></td>
+						</tr>
+						<tr>
+							<th scope="row"><label for="qa-cta-text">Subline</label></th>
+							<td><textarea id="qa-cta-text" class="large-text" rows="3" name="<?php echo esc_attr( $n ); ?>[text]" placeholder="<?php echo esc_attr( $d['text'] ); ?>"><?php echo esc_textarea( $s['text'] ); ?></textarea></td>
+						</tr>
+						<tr>
+							<th scope="row"><label for="qa-cta-button">Button Text</label></th>
+							<td><input type="text" id="qa-cta-button" class="regular-text" name="<?php echo esc_attr( $n ); ?>[button]" value="<?php echo esc_attr( $s['button'] ); ?>" placeholder="<?php echo esc_attr( $d['button'] ); ?>"></td>
+						</tr>
+						<tr>
+							<th scope="row">Design</th>
+							<td>
+								<label><input type="radio" name="<?php echo esc_attr( $n ); ?>[variant]" value="a" <?php checked( $s['variant'], 'a' ); ?>> Option A: Forest Card</label><br>
+								<label><input type="radio" name="<?php echo esc_attr( $n ); ?>[variant]" value="b" <?php checked( $s['variant'], 'b' ); ?>> Option B: White Card With Forest Lines</label>
+							</td>
+						</tr>
+					</table>
+					<?php submit_button(); ?>
+				</form>
+			</div>
+			<?php
+		}
+	);
+} );
 
 /* Register the meta field (also exposes it to the block editor). */
 add_action( 'init', function () {

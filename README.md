@@ -41,7 +41,7 @@ To click through both, open the live desktop and mobile prototypes linked above.
 
 ## Copy
 
-The copy is fixed in the template and is the same on every Tax Q&A post.
+The copy is the same on every Tax Q&A post and can be edited in WP admin under **Tax Q&A > CTA Settings**, with no code change. These are the defaults:
 
 | Element | Copy |
 |---|---|
@@ -52,6 +52,7 @@ The copy is fixed in the template and is the same on every Tax Q&A post.
 ## Placement
 
 - On every Tax Q&A post, in the post template (not a block added per post).
+- Copy and design option are managed in one place: **Tax Q&A > CTA Settings**.
 - Directly after the answer content and before the "Last updated" line.
 
 ## Button Behavior
@@ -75,8 +76,8 @@ The copy is fixed in the template and is the same on every Tax Q&A post.
 
 | File | Purpose |
 |---|---|
-| `template-parts/qa-post-cta.php` | Markup and fixed copy. Include it in the single `tax_qa` template. |
-| `inc/qa-post-cta-fields.php` | Registers the CTA Custom Link field, saves it and loads the stylesheet on Tax Q&A posts. |
+| `template-parts/qa-post-cta.php` | Markup. Reads the copy and design option from CTA Settings. Include it in the single `tax_qa` template. |
+| `inc/qa-post-cta-fields.php` | Adds the **Tax Q&A > CTA Settings** screen (headline, subline, button text, design option, with the default copy as fallback), the per-post CTA Custom Link field, and loads the stylesheet on Tax Q&A posts. |
 | `assets/qa-post-cta.css` | Card, headline, subline and button styles for both options (Option B adds the `qa-post-cta--light` class). |
 | `index.html` | Desktop prototype: Options A and B at the end of a post (noindex, with a yellow prototype bar). |
 | `mobile.html` | Mobile prototype: Options A and B at phone width (noindex, with a yellow prototype bar). |
@@ -87,7 +88,7 @@ The copy is fixed in the template and is the same on every Tax Q&A post.
 
 1. Copy `template-parts/qa-post-cta.php`, `inc/qa-post-cta-fields.php` and `assets/qa-post-cta.css` into the theme.
 2. In `functions.php`, add `require get_template_directory() . '/inc/qa-post-cta-fields.php';`
-3. Set the chosen option with the `qa_post_cta_variant` filter: `'a'` (default) or `'b'`.
+3. Choose the design option and edit the copy in **Tax Q&A > CTA Settings** (Option A by default). The `qa_post_cta_variant` filter can still override the option in code.
 4. In the single `tax_qa` template, add `get_template_part( 'template-parts/qa-post-cta' );` after the post content and before the "Last updated" line.
 5. Point the modal at the existing Get Started modal. The template uses `#get-started-modal` by default; change it with the `qa_post_cta_modal_target` filter if the modal has a different ID.
 6. If the theme already uses ACF for the landing CTA link, an ACF URL field named `_qa_cta_custom_url` can replace the meta box in `inc/qa-post-cta-fields.php`.

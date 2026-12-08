@@ -87,3 +87,41 @@
   .qa-post-cta__title { font-size: 26px; }
   .qa-post-cta__button { display: block; width: 100%; box-sizing: border-box; }
 }
+
+/* --------------------------------------------------------------------------
+   Option B: white card with forest lines.
+   Add the modifier class: <aside class="qa-post-cta qa-post-cta--light">
+   -------------------------------------------------------------------------- */
+
+.qa-post-cta--light {
+  background: #ffffff;
+  border: 1px solid var(--qa-cta-bg);
+  border-top-width: 4px;
+  color: #1b1b1b;
+}
+
+.qa-post-cta--light .qa-post-cta__title {
+  color: var(--qa-cta-bg);
+}
+
+.qa-post-cta--light .qa-post-cta__text {
+  color: #3a3a3a;
+  font-weight: 400;
+}
+
+.qa-post-cta--light .qa-post-cta__button {
+  background: var(--qa-cta-bg);
+  border-color: var(--qa-cta-bg);
+  color: #ffffff;
+}
+
+.qa-post-cta--light .qa-post-cta__button:hover,
+.qa-post-cta--light .qa-post-cta__button:focus-visible {
+  background: #00291c;
+  border-color: #00291c;
+  color: #ffffff;
+}
+
+.qa-post-cta--light .qa-post-cta__button:focus-visible {
+  outline-color: var(--qa-cta-bg);
+}

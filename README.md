@@ -7,7 +7,7 @@ Asana task: Add CTA to Tax Q and A posts
 
 The prototype carries a noindex tag and a robots.txt, so search engines skip it. The URL itself is public, though: anyone with the link can open it, so please don't post it anywhere.
 
-A call-to-action card that appears after the answer on every Tax Q&A post (post type `tax_qa`). It follows the services page final CTA: forest green card, Lora headline, DM Sans subline and a green button.
+A call-to-action card that appears after the answer on every Tax Q&A post (post type `tax_qa`). There are two design options below, both built with the site's Lora and DM Sans type and forest green palette.
 
 ## Preview
 

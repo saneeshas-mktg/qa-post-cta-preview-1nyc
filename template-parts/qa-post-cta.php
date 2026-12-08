@@ -8,8 +8,9 @@
  *
  *     get_template_part( 'template-parts/qa-post-cta' );
  *
- * Copy is fixed here. The button opens the existing Get Started (signup)
- * modal by default. If the post has a custom URL saved in the
+ * Copy and design come from Tax Q&A > CTA Settings in WP admin (see
+ * inc/qa-post-cta-fields.php), with the default copy as the fallback.
+ * The button opens the existing Get Started (signup) modal by default. If the post has a custom URL saved in the
  * "_qa_cta_custom_url" meta field, the button links there instead.
  */
 
@@ -17,14 +18,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$qa_cta_title  = "Your Situation Has Details a Short Answer Can’t Cover";
-$qa_cta_text   = 'Share them in a free account, and a dedicated expat tax accountant will review them and handle the filing.';
-$qa_cta_button = 'Create My Free Account';
+$qa_cta_settings = qa_post_cta_settings();
+$qa_cta_title    = $qa_cta_settings['title'];
+$qa_cta_text     = $qa_cta_settings['text'];
+$qa_cta_button   = $qa_cta_settings['button'];
 
 /**
- * Design option chosen in review: 'a' (forest card) or 'b' (white card with forest lines).
+ * Design option: 'a' (forest card) or 'b' (white card with forest lines).
+ * Set in CTA Settings; the filter can still override it in code.
  */
-$qa_cta_variant = apply_filters( 'qa_post_cta_variant', 'a' );
+$qa_cta_variant = apply_filters( 'qa_post_cta_variant', $qa_cta_settings['variant'] );
 $qa_cta_class   = 'b' === $qa_cta_variant ? 'qa-post-cta qa-post-cta--light' : 'qa-post-cta';
 
 $qa_cta_custom_url = get_post_meta( get_the_ID(), '_qa_cta_custom_url', true );

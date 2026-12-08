@@ -14,6 +14,9 @@
   .post p { margin: 0 0 16px; }
   .post a { color: #005c40; }
   .last-updated { color: #3a3a3a; font-size: 15px; margin: 0; }
+  .option { font-family: "Lora", Georgia, serif; font-weight: 500; font-size: 24px; color: #005c40; margin: 0 0 20px; }
+  .divider { border: 0; border-top: 1px solid #e6e6e6; margin: 56px 0; }
+  .option-block { padding: 16px; }
   .label { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #3a3a3a; margin: 0 0 24px; }
 </style>
 <link rel="stylesheet" href="assets/qa-post-cta.css">
@@ -22,20 +25,38 @@
 <div style="background:#FFF4C2;color:#1b1b1b;font-size:14px;text-align:center;padding:8px 16px">Prototype for review. This is not the live page.</div>
 <main class="post">
   <p class="label">Preview: end of a Tax Q&amp;A post</p>
-  <h3>Amendment vs Program Submission:</h3>
-  <p>If you also missed income or several years of FBARs, an amendment alone may not be enough. A streamlined or delinquent submission may be the better fit for your situation.</p>
-  <p>For FBAR help, see our <a href="#">FBAR Reporting Guide</a>.</p>
 
-  <!-- qa-post-cta (output of template-parts/qa-post-cta.php) -->
-  <aside class="qa-post-cta" aria-labelledby="qa-post-cta-title">
-    <div class="qa-post-cta__inner">
-      <h2 id="qa-post-cta-title" class="qa-post-cta__title">Your Situation Has Details a Short Answer Can’t Cover</h2>
-      <p class="qa-post-cta__text">Share them in a free account, and a dedicated expat tax accountant will review them and handle the filing.</p>
-      <button type="button" class="qa-post-cta__button">Create My Free Account</button>
-    </div>
-  </aside>
+  <section class="option-block" id="option-a">
+    <p class="option">Option A: Forest Card</p>
+    <h3>Amendment vs Program Submission:</h3>
+    <p>If you also missed income or several years of FBARs, an amendment alone may not be enough. A streamlined or delinquent submission may be the better fit for your situation.</p>
+    <p>For FBAR help, see our <a href="#">FBAR Reporting Guide</a>.</p>
+    <aside class="qa-post-cta" aria-labelledby="qa-post-cta-title">
+      <div class="qa-post-cta__inner">
+        <h2 id="qa-post-cta-title" class="qa-post-cta__title">Your Situation Has Details a Short Answer Can’t Cover</h2>
+        <p class="qa-post-cta__text">Share them in a free account, and a dedicated expat tax accountant will review them and handle the filing.</p>
+        <button type="button" class="qa-post-cta__button">Create My Free Account</button>
+      </div>
+    </aside>
+    <p class="last-updated">Last updated on April 29, 2026</p>
+  </section>
 
-  <p class="last-updated">Last updated on April 29, 2026</p>
+  <hr class="divider">
+
+  <section class="option-block" id="option-b">
+    <p class="option">Option B: White Card With Forest Lines</p>
+    <h3>Amendment vs Program Submission:</h3>
+    <p>If you also missed income or several years of FBARs, an amendment alone may not be enough. A streamlined or delinquent submission may be the better fit for your situation.</p>
+    <p>For FBAR help, see our <a href="#">FBAR Reporting Guide</a>.</p>
+    <aside class="qa-post-cta qa-post-cta--light" aria-labelledby="qa-post-cta-title-b">
+      <div class="qa-post-cta__inner">
+        <h2 id="qa-post-cta-title-b" class="qa-post-cta__title">Your Situation Has Details a Short Answer Can’t Cover</h2>
+        <p class="qa-post-cta__text">Share them in a free account, and a dedicated expat tax accountant will review them and handle the filing.</p>
+        <button type="button" class="qa-post-cta__button">Create My Free Account</button>
+      </div>
+    </aside>
+    <p class="last-updated">Last updated on April 29, 2026</p>
+  </section>
 </main>
 </body>
 </html>
